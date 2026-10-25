@@ -25,6 +25,7 @@ namespace KeelteKoolV2
             builder.Services.AddScoped<ILanguageCoursesServices, LanguageCoursesServices>();
             builder.Services.AddScoped<ILecturersServices, LecturersServices>();
             builder.Services.AddScoped<IFilesServices, FilesServices>();
+            builder.Services.AddScoped<IStudentsServices, StudentsServices>();
             //apiclients
 
             //dbcontext
@@ -71,6 +72,7 @@ namespace KeelteKoolV2
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
