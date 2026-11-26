@@ -65,7 +65,7 @@ namespace KeelteKoolV2.SeleniumTesting
             Assert.Equal(uniqueId, LecturerFirstNameData);
             Assert.Equal("Automaattestija", LecturerLastNameData);
             Assert.Equal("Tarkvaraarendaja", LecturerQualificationsData);
-            Assert.True((uniqueId == LecturerFirstNameData) && ("Automaattestija" == LecturerLastNameData));
+            Assert.DoesNotContain("/Create", currentUrl); //kontrollime et pärast loomist ei jäädud loomise lehele
         }
 
         /// <summary>
@@ -221,6 +221,7 @@ namespace KeelteKoolV2.SeleniumTesting
             Thread.Sleep(1000);
 
             //kontroll
+            string currentUrl = driver.Url;
             bool isObjectFoundAfterDelete = false;
             tableOfIndex = driver.FindElement(By.TagName("table"));
             rowsOfTable = tableOfIndex.FindElements(By.TagName("tr")).ToList();
@@ -236,10 +237,10 @@ namespace KeelteKoolV2.SeleniumTesting
             }
             driver.Quit();
 
-            Assert.True(isObjectFound);
-            Assert.Equal(thisRunGuid, delete_firstName);
-            Assert.False(isObjectFoundAfterDelete);
-            Assert.True(!isObjectFoundAfterDelete);
+            Assert.True(isObjectFound); //kontrollime et õppejõud oli enne kustutamist olemas
+            Assert.Equal(thisRunGuid, delete_firstName); //kontrollime et kustutamise lehel oli õige õppejõud
+            Assert.False(isObjectFoundAfterDelete); //kontrollime et pärast kustutamist õppejõudu nimekirjas ei ole
+            Assert.DoesNotContain("/Delete", currentUrl); //kontrollime et pärast kustutamist suunati tagasi nimekirja
         }
 
         /// <summary>
@@ -281,8 +282,10 @@ namespace KeelteKoolV2.SeleniumTesting
             Thread.Sleep(1000);
 
             //kontroll
+            string currentUrl = driver.Url;
             bool isObjectFoundAfterCancel = false;
             string LecturerLastNameData = "";
+            string LecturerQualificationsData = "";
             tableOfIndex = driver.FindElement(By.TagName("table"));
             rowsOfTable = tableOfIndex.FindElements(By.TagName("tr")).ToList();
             rowsOfTable.RemoveAt(0);
@@ -293,15 +296,17 @@ namespace KeelteKoolV2.SeleniumTesting
                 {
                     isObjectFoundAfterCancel = true;
                     LecturerLastNameData = cells[1].Text;
+                    LecturerQualificationsData = cells[2].Text;
                     break;
                 }
             }
             driver.Quit();
 
-            Assert.True(isObjectFound);
-            Assert.True(isObjectFoundAfterCancel);
-            Assert.False(!isObjectFoundAfterCancel);
-            Assert.Equal("Automaattestija", LecturerLastNameData);
+            Assert.True(isObjectFound); //kontrollime et õppejõud loodi
+            Assert.True(isObjectFoundAfterCancel); //kontrollime et õppejõud on pärast tühistamist alles
+            Assert.DoesNotContain("/Delete", currentUrl); //kontrollime et suunati tagasi nimekirja
+            Assert.Equal("Automaattestija", LecturerLastNameData); //kontrollime et andmed ei muutunud
+            Assert.Equal("Tarkvaraarendaja", LecturerQualificationsData);
         }
 
         /// <summary>
@@ -400,6 +405,7 @@ namespace KeelteKoolV2.SeleniumTesting
             Thread.Sleep(500);
 
             //kogume andmed
+            string currentUrl = driver.Url;
             bool isFirstNameDisplayed = driver.FindElement(By.Name("FirstName")).Displayed;
             bool isLastNameDisplayed = driver.FindElement(By.Name("LastName")).Displayed;
             bool isQualificationsDisplayed = driver.FindElement(By.Name("Qualifications")).Displayed;
@@ -413,7 +419,7 @@ namespace KeelteKoolV2.SeleniumTesting
             Assert.True(isLastNameDisplayed);
             Assert.True(isQualificationsDisplayed);
             Assert.True(isCreateButtonDisplayed);
-            Assert.True(isFirstNameDisplayed && isLastNameDisplayed && isQualificationsDisplayed);
+            Assert.Contains("/Lecturers/Create", currentUrl); //kontrollime et avati loomise leht
         }
 
         //eof
