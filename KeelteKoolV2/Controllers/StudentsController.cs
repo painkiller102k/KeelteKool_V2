@@ -1,13 +1,12 @@
+using KeelteKoolV2.Core.DTO;
 using KeelteKoolV2.Core.ServiceInterface;
 using KeelteKoolV2.Data;
 using KeelteKoolV2.Models.Students;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace KeelteKoolV2.Controllers
 {
-    [Authorize(Roles = "Student,Lecturer,Admin")]
     public class StudentsController : Controller
     {
         private readonly KeelteKoolV2Context _context;
@@ -37,6 +36,38 @@ namespace KeelteKoolV2.Controllers
             return View(students);
         }
 
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(StudentCreateUpdateViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _studentsServices.Create(new StudentDTO
+            {
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                UserID = model.UserID
+            });
+
+            if (result == null)
+            {
+                ModelState.AddModelError(string.Empty, "Student could not be created.");
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Details(Guid? id)
         {
             if (id == null)
@@ -58,6 +89,98 @@ namespace KeelteKoolV2.Controllers
                 CreatedAt = student.CreatedAt,
                 ModifiedAt = student.ModifiedAt
             });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Update(Guid? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var student = await _studentsServices.DetailAsync(id.Value);
+            if (student == null)
+            {
+                return NotFound();
+            }
+
+            return View(new StudentCreateUpdateViewModel
+            {
+                Id = student.Id,
+                FirstName = student.FirstName,
+                LastName = student.LastName,
+                UserID = student.UserID,
+                CreatedAt = student.CreatedAt,
+                ModifiedAt = student.ModifiedAt
+            });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Update(Guid id, StudentCreateUpdateViewModel model)
+        {
+            if (id != model.Id)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _studentsServices.Update(new StudentDTO
+            {
+                Id = id,
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                UserID = model.UserID
+            });
+
+            if (result == null)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(Guid? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var student = await _studentsServices.DetailAsync(id.Value);
+            if (student == null)
+            {
+                return NotFound();
+            }
+
+            return View(new StudentViewModel
+            {
+                Id = student.Id,
+                FirstName = student.FirstName,
+                LastName = student.LastName,
+                CreatedAt = student.CreatedAt,
+                ModifiedAt = student.ModifiedAt
+            });
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(Guid id)
+        {
+            var result = await _studentsServices.Delete(id);
+            if (result == null)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

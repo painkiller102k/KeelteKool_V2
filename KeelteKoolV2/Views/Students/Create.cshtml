@@ -1,0 +1,37 @@
+@model KeelteKoolV2.Models.Students.StudentCreateUpdateViewModel
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<h1>Create Student</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FirstName" class="control-label">First name</label>
+                <input asp-for="FirstName" id="CU_Student_FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="LastName" class="control-label">Last name</label>
+                <input asp-for="LastName" id="CU_Student_LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <button type="submit" id="CU_Create_BTN" class="btn btn-primary">Create</button>
+            <a asp-action="Index" id="CU_Cancel_BTN" class="btn btn-secondary">Back to list</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

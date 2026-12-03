@@ -6,23 +6,33 @@
 
 <h1>Students</h1>
 
-<table class="table">
+<p>
+    <a asp-action="Create" id="IndexCreateNewStudent_BTN" class="btn btn-primary">Add student</a>
+</p>
+
+<table class="table" id="IndexTable">
     <thead>
         <tr>
             <th>First name</th>
             <th>Last name</th>
             <th>Created at</th>
-            <th></th>
+            <th>Modified at</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
     @foreach (var student in Model)
     {
         <tr>
-            <td>@student.FirstName</td>
-            <td>@student.LastName</td>
+            <td id="IndexTableStudentFirstName">@student.FirstName</td>
+            <td id="IndexTableStudentLastName">@student.LastName</td>
             <td>@student.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</td>
-            <td><a asp-action="Details" asp-route-id="@student.Id">Details</a></td>
+            <td>@student.ModifiedAt?.ToString("dd.MM.yyyy HH:mm")</td>
+            <td id="IndexTableStudentActions">
+                <a asp-action="Details" asp-route-id="@student.Id" id="IndexTableStudentDetails_BTN">Details</a> |
+                <a asp-action="Update" asp-route-id="@student.Id" id="IndexTableStudentUpdate_BTN">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@student.Id" id="IndexTableStudentDelete_BTN">Delete</a>
+            </td>
         </tr>
     }
     </tbody>

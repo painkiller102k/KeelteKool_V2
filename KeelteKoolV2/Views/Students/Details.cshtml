@@ -7,14 +7,17 @@
 <h1>Student details</h1>
 
 <dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9" id="DD_StudentGuid">@Model.Id</dd>
     <dt class="col-sm-3">First name</dt>
-    <dd class="col-sm-9">@Model.FirstName</dd>
+    <dd class="col-sm-9" id="DD_StudentFirstName">@Model.FirstName</dd>
     <dt class="col-sm-3">Last name</dt>
-    <dd class="col-sm-9">@Model.LastName</dd>
+    <dd class="col-sm-9" id="DD_StudentLastName">@Model.LastName</dd>
     <dt class="col-sm-3">Created at</dt>
-    <dd class="col-sm-9">@Model.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dd class="col-sm-9" id="DD_StudentCreatedAt">@Model.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</dd>
     <dt class="col-sm-3">Modified at</dt>
-    <dd class="col-sm-9">@Model.ModifiedAt?.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dd class="col-sm-9" id="DD_StudentModifiedAt">@Model.ModifiedAt?.ToString("dd.MM.yyyy HH:mm")</dd>
 </dl>
 
-<a asp-action="Index" class="btn btn-secondary">Back to list</a>
+<a asp-action="Index" id="DetailsBack_BTN" class="btn btn-secondary">Back to list</a>
+<a asp-action="Update" asp-route-id="@Model.Id" id="DetailsEdit_BTN" class="btn btn-primary">Edit</a>
